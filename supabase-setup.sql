@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS medicines (
   rak TEXT,
   tingkat TEXT,
   petak TEXT,
+  transit TEXT,
   last_updated TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 

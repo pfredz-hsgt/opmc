@@ -1,3 +1,29 @@
+:root {
+  --opmc-bg: #F3F5F7;
+  --opmc-surface: #FFFFFF;
+  --opmc-surface-muted: #F8FAFB;
+  --opmc-ink: #0F2329;
+  --opmc-ink-muted: #52646B;
+  --opmc-ink-subtle: #7A8C93;
+  --opmc-brand: #0E6B5E;
+  --opmc-brand-dark: #0A5248;
+  --opmc-brand-tint: #EBF5F3;
+  --opmc-brand-border: #C4E2DC;
+  --opmc-transit-ink: #92400E;
+  --opmc-transit-text: #78350F;
+  --opmc-transit-bg: #FEF3C7;
+  --opmc-transit-surface: #FFFBEB;
+  --opmc-transit-border: #F59E0B;
+  --opmc-transit-hairline: #FDE68A;
+  --opmc-border: #DCE3E7;
+  --opmc-border-subtle: #EDF1F3;
+  --opmc-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  --opmc-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --adm-color-primary: #0E6B5E;
+  --adm-font-family: var(--opmc-font-sans);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,12 +31,11 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--opmc-font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f5f5f5;
+  background-color: var(--opmc-bg);
+  color: var(--opmc-ink);
   overflow-x: hidden;
 }
 
@@ -18,14 +43,17 @@ body {
   min-height: 100vh;
   width: 100%;
   max-width: 100vw;
+  background-color: var(--opmc-bg);
 }
 
-/* Mobile-first responsive design */
+/* Mobile-first responsive shell */
 @media (min-width: 768px) {
   #root {
     max-width: 480px;
     margin: 0 auto;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 24px rgba(15, 35, 41, 0.08);
+    border-left: 1px solid var(--opmc-border);
+    border-right: 1px solid var(--opmc-border);
   }
 }
 
@@ -35,14 +63,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--opmc-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #B8C4C9;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #8D9DA4;
 }

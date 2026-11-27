@@ -1,12 +1,12 @@
 .settings-page {
     min-height: 100vh;
-    background-color: #f5f5f5;
+    background-color: var(--opmc-bg);
     display: flex;
     flex-direction: column;
 }
 
 .settings-navbar {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-color: var(--opmc-brand);
     color: white;
     font-weight: 600;
     font-size: 18px;
@@ -55,8 +55,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 500;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-weight: 600;
+    background-color: var(--opmc-brand);
     border: none;
     height: 48px;
     border-radius: 8px;

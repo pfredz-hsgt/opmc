@@ -1,108 +1,297 @@
 .main-inventory {
     min-height: 100vh;
-    background-color: #f5f5f5;
+    background-color: var(--opmc-bg);
     display: flex;
     flex-direction: column;
 }
 
-.inventory-navbar {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    font-weight: 600;
-    font-size: 18px;
+.inventory-header {
     position: sticky;
     top: 0;
     z-index: 100;
+    background-color: var(--opmc-surface);
+    border-bottom: 1px solid var(--opmc-border);
+}
+
+.inventory-navbar {
+    background-color: var(--opmc-brand);
+    color: #FFFFFF;
+    --height: 50px;
 }
 
 .inventory-navbar .adm-nav-bar-title {
-    color: white;
-    font-weight: 600;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
 }
 
 .inventory-navbar .adm-nav-bar-right {
-    color: white;
+    color: #FFFFFF;
+}
+
+.settings-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.settings-trigger:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.settings-trigger:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
 }
 
 .search-container {
-    padding: 12px 16px;
-    background: white;
-    position: sticky;
-    top: 45px;
-    z-index: 99;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 10px 14px 8px;
+    background-color: var(--opmc-surface);
 }
 
-.filter-tabs {
-    background: white;
-    position: sticky;
-    top: 105px;
-    z-index: 98;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+.search-container .adm-search-bar {
+    --height: 38px;
+    --background: var(--opmc-bg);
+    --border-radius: 8px;
+    --placeholder-color: var(--opmc-ink-subtle);
+}
+
+.search-container .adm-search-bar-input-box {
+    border-color: var(--opmc-border);
+}
+
+.search-container .adm-search-bar-active .adm-search-bar-input-box {
+    border-color: var(--opmc-brand);
+    background-color: var(--opmc-surface);
+}
+
+.search-container .adm-search-bar-cancel-button {
+    color: var(--opmc-brand);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.catalog-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 2px 1px;
+    font-size: 12.5px;
+    color: var(--opmc-ink-muted);
+}
+
+.summary-total {
+    font-weight: 500;
+}
+
+.summary-transit {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--opmc-transit-ink);
+    background-color: var(--opmc-transit-bg);
+    border: 1px solid var(--opmc-transit-hairline);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
 }
 
 .medicine-list-container {
     flex: 1;
-    padding: 8px 0;
-    overflow-y: auto;
+    background-color: var(--opmc-bg);
 }
 
-.medicine-item {
-    background: white;
-    margin: 8px 16px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: all 0.2s ease;
-    cursor: pointer;
+.medicine-list {
+    list-style: none;
+    background-color: var(--opmc-surface);
+    border-bottom: 1px solid var(--opmc-border);
 }
 
-.medicine-item:active {
-    transform: scale(0.98);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+.medicine-list-entry + .medicine-list-entry {
+    border-top: 1px solid var(--opmc-border-subtle);
 }
 
-.medicine-content {
+.medicine-row {
+    width: 100%;
+    text-align: left;
+    background-color: var(--opmc-surface);
+    border: none;
+    border-left: 3px solid transparent;
+    padding: 13px 14px 13px 11px;
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.12s ease;
+}
+
+.medicine-row.has-transit {
+    border-left-color: var(--opmc-transit-border);
+    background-color: #FFFEFA;
+}
+
+.medicine-row:hover {
+    background-color: var(--opmc-surface-muted);
+}
+
+.medicine-row.has-transit:hover {
+    background-color: var(--opmc-transit-surface);
+}
+
+.medicine-row:active {
+    background-color: #E9EFF2;
+}
+
+.medicine-row:focus-visible {
+    outline: 2px solid var(--opmc-brand);
+    outline-offset: -2px;
+}
+
+.medicine-row-top {
+    display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    align-items: center;
-    padding: 4px 0;
+    gap: 12px;
+    width: 100%;
 }
 
 .medicine-name {
-    font-size: 15px;
-    font-weight: 500;
-    color: #1a1a1a;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.38;
+    color: var(--opmc-ink);
     flex: 1;
-    padding-right: 12px;
-}
-
-.medicine-location {
-    display: flex;
-    align-items: center;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .location-code {
-    font-size: 14px;
+    flex-shrink: 0;
+    font-family: var(--opmc-font-mono);
+    font-size: 13px;
     font-weight: 600;
-    color: #667eea;
-    font-family: 'Courier New', monospace;
-    background: rgba(102, 126, 234, 0.1);
-    padding: 4px 12px;
+    letter-spacing: 0.02em;
+    color: var(--opmc-brand);
+    background-color: var(--opmc-brand-tint);
+    border: 1px solid var(--opmc-brand-border);
+    padding: 4px 9px;
     border-radius: 6px;
-    letter-spacing: 1px;
+    white-space: nowrap;
 }
 
-.loading-state,
-.empty-state {
+.location-code.location-missing {
+    font-family: var(--opmc-font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--opmc-ink-muted);
+    background-color: var(--opmc-surface-muted);
+    border-color: var(--opmc-border);
+}
+
+.medicine-transit {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 60px 20px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 9px;
+    background-color: var(--opmc-transit-surface);
+    border: 1px solid var(--opmc-transit-hairline);
+    border-radius: 6px;
 }
 
-.loading-state p,
-.empty-state p {
-    color: #999;
-    font-size: 15px;
+.transit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--opmc-transit-ink);
+    background-color: var(--opmc-transit-bg);
+    padding: 1px 6px;
+    border-radius: 4px;
+    line-height: 1.5;
+}
+
+.transit-icon {
+    font-size: 13px;
+}
+
+.transit-remark {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--opmc-transit-text);
+    overflow-wrap: anywhere;
+}
+
+.status-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 64px 20px;
+    text-align: center;
+    color: var(--opmc-ink-muted);
+    font-size: 14.5px;
+}
+
+.empty-title {
+    font-weight: 600;
+    color: var(--opmc-ink);
+}
+
+.clear-search-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--opmc-brand-border);
+    background-color: var(--opmc-brand-tint);
+    color: var(--opmc-brand);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.clear-search-btn:focus-visible {
+    outline: 2px solid var(--opmc-brand);
+    outline-offset: 2px;
+}
+
+.loading-pulse {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2.5px solid var(--opmc-border);
+    border-top-color: var(--opmc-brand);
+    animation: opmc-spin 0.75s linear infinite;
+}
+
+@keyframes opmc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-pulse {
+        animation: none;
+    }
+
+    .medicine-row,
+    .settings-trigger {
+        transition: none;
+    }
 }

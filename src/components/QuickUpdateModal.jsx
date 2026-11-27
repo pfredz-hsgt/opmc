@@ -1,207 +1,127 @@
-import { useState, useEffect } from 'react'
-import { Popup, Dropdown, Button, Toast } from 'antd-mobile'
-import { supabase } from '../supabaseClient'
+import { Popup, Button } from 'antd-mobile'
+import { CloseOutline, TruckOutline } from 'antd-mobile-icons'
 import './QuickUpdateModal.css'
 
-const QuickUpdateModal = ({ visible, medicine, onClose, onUpdate }) => {
-    const [locationOptions, setLocationOptions] = useState({
-        baris: [],
-        rak: [],
-        tingkat: [],
-        petak: []
+const COORDINATES = [
+    { key: 'baris', label: 'Baris' },
+    { key: 'rak', label: 'Rak' },
+    { key: 'tingkat', label: 'Tingkat' },
+    { key: 'petak', label: 'Petak' }
+]
+
+const formatLastUpdated = (timestamp) => {
+    if (!timestamp) return null
+    const date = new Date(timestamp)
+    if (Number.isNaN(date.getTime())) return null
+
+    return date.toLocaleString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
     })
+}
 
-    const [selectedLocation, setSelectedLocation] = useState({
-        baris: null,
-        rak: null,
-        tingkat: null,
-        petak: null
-    })
-
-    const [activeKey, setActiveKey] = useState(null)
-
-    // Fetch location options from Supabase
-    useEffect(() => {
-        const fetchLocationOptions = async () => {
-            const { data, error } = await supabase
-                .from('location_options')
-                .select('*')
-                .order('value', { ascending: true })
-
-            if (error) {
-                console.error('Error fetching location options:', error)
-                Toast.show({
-                    icon: 'fail',
-                    content: 'Failed to load location options'
-                })
-                return
-            }
-
-            // Group by category
-            const grouped = {
-                baris: [],
-                rak: [],
-                tingkat: [],
-                petak: []
-            }
-
-            data.forEach(item => {
-                if (grouped[item.category]) {
-                    grouped[item.category].push({
-                        label: item.value,
-                        value: item.value
-                    })
-                }
-            })
-
-            setLocationOptions(grouped)
-        }
-
-        setActiveKey(null)
-        if (visible) {
-            fetchLocationOptions()
-        }
-    }, [visible])
-
-    // Set initial values when medicine changes
-    useEffect(() => {
-        if (medicine) {
-            setSelectedLocation({
-                baris: medicine.baris || null,
-                rak: medicine.rak || null,
-                tingkat: medicine.tingkat || null,
-                petak: medicine.petak || null
-            })
-        }
-    }, [medicine])
-
-    const handleSave = async () => {
-        if (!medicine) return
-
-        try {
-            const { error } = await supabase
-                .from('medicines')
-                .update({
-                    baris: selectedLocation.baris,
-                    rak: selectedLocation.rak,
-                    tingkat: selectedLocation.tingkat,
-                    petak: selectedLocation.petak,
-                    last_updated: new Date().toISOString()
-                })
-                .eq('id', medicine.id)
-
-            if (error) throw error
-
-            Toast.show({
-                icon: 'success',
-                content: 'Location updated successfully!'
-            })
-
-            onUpdate()
-            onClose()
-        } catch (error) {
-            console.error('Error updating medicine:', error)
-            Toast.show({
-                icon: 'fail',
-                content: 'Failed to update location'
-            })
-        }
-    }
-
+const QuickUpdateModal = ({ visible, medicine, onClose }) => {
     if (!medicine) return null
 
     const hasCompleteLocation =
-        selectedLocation.baris &&
-        selectedLocation.rak &&
-        selectedLocation.tingkat &&
-        selectedLocation.petak
+        medicine.baris &&
+        medicine.rak &&
+        medicine.tingkat &&
+        medicine.petak
+
+    const locationCode = hasCompleteLocation
+        ? `${medicine.baris}.${medicine.rak}.${medicine.tingkat}.${medicine.petak}`
+        : null
+
+    const transitText = typeof medicine.transit === 'string' ? medicine.transit.trim() : ''
+    const formattedUpdated = formatLastUpdated(medicine.last_updated)
 
     return (
-        <>
-            <Popup
-                visible={visible}
-                onMaskClick={onClose}
-                bodyStyle={{
-                    borderTopLeftRadius: '16px',
-                    borderTopRightRadius: '16px',
-                    minHeight: '60vh',
-                    padding: '24px'
-                }}
-            >
-                <div className="quick-update-modal">
-                    <div className="modal-header">
+        <Popup
+            visible={visible}
+            onMaskClick={onClose}
+            className="quick-update-popup"
+            bodyClassName="quick-update-popup-body"
+        >
+            <div className="quick-update-modal">
+                <div className="modal-header">
+                    <div className="modal-header-text">
                         <h2>{medicine.name}</h2>
-                        <p className="modal-subtitle">Update Location</p>
+                        <p className="modal-subtitle">Stock location &amp; transit details</p>
+                    </div>
+                    <button
+                        type="button"
+                        className="modal-close-btn"
+                        onClick={onClose}
+                        aria-label="Close details"
+                    >
+                        <CloseOutline fontSize={20} />
+                    </button>
+                </div>
+
+                <section className="detail-section" aria-label="Stock location">
+                    <span className="section-label">Stock location</span>
+
+                    <div className={`preview-bin-code ${locationCode ? '' : 'is-incomplete'}`}>
+                        {locationCode || 'Location not set'}
                     </div>
 
-                    <div className="location-selectors">
-                        <Dropdown activeKey={activeKey} onChange={setActiveKey}>
-                            {['baris', 'rak', 'tingkat', 'petak'].map(category => (
-                                <Dropdown.Item
-                                    key={category}
-                                    title={selectedLocation[category] || category.charAt(0).toUpperCase() + category.slice(1)}
-                                >
-                                    <div style={{ padding: 12, maxHeight: '40vh', overflowY: 'auto' }}>
-                                        {locationOptions[category].map(option => (
-                                            <div
-                                                key={option.value}
-                                                onClick={() => {
-                                                    setSelectedLocation(prev => ({ ...prev, [category]: option.value }))
-                                                    setActiveKey(null)
-                                                }}
-                                                style={{
-                                                    padding: '12px',
-                                                    borderBottom: '1px solid #f5f5f5',
-                                                    color: selectedLocation[category] === option.value ? 'var(--adm-color-primary)' : 'inherit',
-                                                    fontWeight: selectedLocation[category] === option.value ? 'bold' : 'normal',
-                                                    cursor: 'pointer'
-                                                }}
-                                            >
-                                                {option.label}
-                                            </div>
-                                        ))}
-                                        {locationOptions[category].length === 0 && (
-                                            <div style={{ padding: '12px', textAlign: 'center', color: '#999' }}>
-                                                No options available
-                                            </div>
-                                        )}
-                                    </div>
-                                </Dropdown.Item>
-                            ))}
-                        </Dropdown>
+                    <div className="coord-breakdown">
+                        {COORDINATES.map(({ key, label }) => {
+                            const value = medicine[key]
+                            return (
+                                <div key={key} className="coord-cell">
+                                    <span className="coord-label">{label}</span>
+                                    <span className={`coord-value ${value ? '' : 'is-empty'}`}>
+                                        {value || '—'}
+                                    </span>
+                                </div>
+                            )
+                        })}
                     </div>
+                </section>
 
-                    {hasCompleteLocation && (
-                        <div className="location-preview">
-                            <span className="preview-label">Complete Location:</span>
-                            <span className="preview-code">
-                                {selectedLocation.baris}.{selectedLocation.rak}.{selectedLocation.tingkat}.{selectedLocation.petak}
+                <section className="detail-section" aria-label="Transit remarks">
+                    <span className="section-label">Transit remarks</span>
+
+                    {transitText ? (
+                        <div className="preview-transit">
+                            <span className="preview-transit-tag">
+                                <TruckOutline fontSize={14} aria-hidden="true" />
+                                <span>Transit</span>
                             </span>
+                            <span className="preview-transit-text">{transitText}</span>
+                        </div>
+                    ) : (
+                        <div className="preview-transit-empty">
+                            No active transit location
                         </div>
                     )}
+                </section>
 
-                    <div className="modal-actions">
-                        <Button
-                            block
-                            color="primary"
-                            size="large"
-                            onClick={handleSave}
-                        >
-                            Save Location
-                        </Button>
-                        <Button
-                            block
-                            fill="none"
-                            size="large"
-                            onClick={onClose}
-                            style={{ marginTop: '12px' }}
-                        >
-                            Cancel
-                        </Button>
+                {formattedUpdated && (
+                    <div className="detail-meta">
+                        <span>Last updated</span>
+                        <time dateTime={medicine.last_updated}>{formattedUpdated}</time>
                     </div>
+                )}
+
+                <div className="modal-actions">
+                    <Button
+                        block
+                        fill="outline"
+                        size="large"
+                        onClick={onClose}
+                        className="close-modal-btn"
+                    >
+                        Close
+                    </Button>
                 </div>
-            </Popup>
-        </>
+            </div>
+        </Popup>
     )
 }
 
